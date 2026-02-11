@@ -1,0 +1,72 @@
+# Config dictionary nested up to 2 levels
+
+################# DataLoader ####################
+dataset: tiered-ImageNet
+
+train_split: train
+train_transform: 
+  name: heavy_aug
+  image_size: 84
+  MEAN: [0.4805, 0.4529, 0.4059]
+  STD: [0.2693, 0.2622, 0.2731]
+
+val_split: val
+val_transform:
+  name: no_aug
+  image_size: 84
+  MEAN: [0.4805, 0.4529, 0.4059]
+  STD: [0.2693, 0.2622, 0.2731]
+val_sampler:
+  name: bibd
+  num_episodes: 4 
+  way: 5
+  shot: 1
+  query: 15
+
+test_split: test
+test_transform:
+  name: no_aug
+  image_size: 84
+  MEAN: [0.4805, 0.4529, 0.4059]
+  STD: [0.2693, 0.2622, 0.2731]
+test_sampler:
+  name: replace
+  num_episodes: 10000
+  way: 5
+  shot: 1
+  query: 15
+################################################################
+
+################# Model #####################################
+network:
+  name: wrn-28-10
+  drop_rate: 0.5
+  block_ratio: 0.7
+
+classifier:
+  name: linear
+  hdim: 640
+  num_classes: 351
+
+optimizer:  # sgd adam adamw
+  name: sgd
+  lr: 0.1
+  momentum: 0.9
+  weight_decay: 0.0005
+  nesterov: True
+
+scheduler:  # step multistep cosine warmup_cosine
+    name: warmup_cosine
+    warmup_epochs: 6
+    epochs: 90
+############################################################################
+batch_size: 128
+
+epochs: 90
+val_interval: 5
+
+seed: 2025
+gpu: 0
+
+version: pretrain_v1
+tag: wrn_90epochs_rate0.5_ratio0.7

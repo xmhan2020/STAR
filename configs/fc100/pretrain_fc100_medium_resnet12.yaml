@@ -1,0 +1,81 @@
+# Config dictionary nested up to 2 levels
+
+################# DataLoader ####################
+dataset: fc100
+
+train_split: train
+train_transform: 
+  name: medium_aug
+  image_size: 32
+  MEAN: [0.5182, 0.4976, 0.4584]
+  STD: [0.2743, 0.2633, 0.2874]
+
+val_split: val
+val_transform:
+  name: no_aug
+  image_size: 32
+  MEAN: [0.5182, 0.4976, 0.4584]
+  STD: [0.2743, 0.2633, 0.2874]
+val_sampler:
+  name: bibd
+  num_episodes: 4 
+  way: 5
+  shot: 1
+  query: 15
+
+test_split: test
+test_transform:
+  name: no_aug
+  image_size: 32
+  MEAN: [0.5182, 0.4976, 0.4584]
+  STD: [0.2743, 0.2633, 0.2874]
+test_sampler:
+  name: bibd
+  num_episodes: 13
+  way: 5
+  shot: 1
+  query: 15
+################################################################
+
+################# Model #####################################
+network:
+  name: resnet_12_new
+  drop_rate: 0.0
+  block_ratio: 0.0
+
+classifier:
+  name: linear
+  hdim: 640
+  num_classes: 60
+
+meta_classifier:
+  name: temperature
+  init_temp: 10.0
+  
+model:
+  name: "pn_cosine"
+
+optimizer:  # sgd adam adamw
+  name: sgd
+  lr: 0.05
+  momentum: 0.9
+  weight_decay: 0.0005
+  nesterov: True
+
+scheduler:  # step multistep cosine warmup_cosine
+    name: warmup_cosine
+    warmup_epochs: 15
+    epochs: 250
+############################################################################
+temperature: 1.
+
+batch_size: 128
+
+epochs: 250
+val_interval: 15
+
+seed: 2025
+gpu: 0
+
+version: pretrain_v1
+tag: resnet12_heavy

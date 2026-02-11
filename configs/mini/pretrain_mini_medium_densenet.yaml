@@ -1,0 +1,83 @@
+# Config dictionary nested up to 2 levels
+
+################# DataLoader ####################
+dataset: mini-ImageNet
+
+train_split: train
+train_transform: 
+  name: medium_aug
+  image_size: 84
+  MEAN: [0.474, 0.446, 0.395]
+  STD: [0.277, 0.265, 0.280]
+
+val_split: val
+val_transform:
+  name: no_aug
+  image_size: 84
+  MEAN: [0.474, 0.446, 0.395]
+  STD: [0.277, 0.265, 0.280]
+val_sampler:
+  name: bibd
+  num_episodes: 4 
+  way: 5
+  shot: 1
+  query: 15
+
+test_split: test
+test_transform:
+  name: no_aug
+  image_size: 84
+  MEAN: [0.474, 0.446, 0.395]
+  STD: [0.277, 0.265, 0.280]
+test_sampler:
+  name: replace
+  num_episodes: 2000
+  way: 5
+  shot: 1
+  query: 15
+################################################################
+
+################# Model #####################################
+network:
+  name: densenet121
+  drop_rate: 0.0
+  block_ratio: 0.0
+
+classifier:
+  name: linear
+  hdim: 1024
+  num_classes: 64
+
+meta_classifier:
+  name: temperature
+  init_temp: 10.0
+  
+model:
+  name: "pn_cosine"
+
+optimizer:  # sgd adam adamw
+  name: sgd
+  lr: 0.1
+  momentum: 0.9
+  weight_decay: 0.0005
+  nesterov: True
+
+scheduler:  # step multistep cosine warmup_cosine
+    name: warmup_cosine
+    warmup_epochs: 6
+    epochs: 120
+############################################################################
+temperature: 1.  # 没用
+
+batch_size: 64
+
+epochs: 120
+val_interval: 6
+
+seed: 2025
+gpu: 0
+
+test_weights_path: weights/pretrain_no_drop/densenet121_medium.pth
+
+version: pretrain_v1
+tag: densenet_medium

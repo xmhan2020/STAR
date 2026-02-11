@@ -1,0 +1,24 @@
+# Data
+data/
+*.h5
+
+# Results and Logs
+results/
+logs/
+*.log
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.Python
+env/
+venv/
+.env
+.venv
+
+# IDEs
+.vscode/
+.idea/
+.DS_Store

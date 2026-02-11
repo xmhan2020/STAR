@@ -1,0 +1,93 @@
+# Config dictionary nested up to 2 levels
+################# DataLoader ####################
+dataset: mini-ImageNet
+
+train_split: train
+train_transform:
+  name: no_aug
+  image_size: 84
+  MEAN: [0.474, 0.446, 0.395]
+  STD: [0.277, 0.265, 0.280]
+train_sampler:
+  name: bibd
+  num_episodes: 1
+  way: 5
+  shot: 1
+  query: 15
+
+val_split: val
+val_transform:
+  name: no_aug
+  image_size: 84
+  MEAN: [0.474, 0.446, 0.395]
+  STD: [0.277, 0.265, 0.280]
+val_sampler:
+  name: bibd
+  num_episodes: 4 
+  way: 5
+  shot: 1
+  query: 15
+
+test_split: test
+test_transform:
+  name: no_aug
+  image_size: 84
+  MEAN: [0.474, 0.446, 0.395]
+  STD: [0.277, 0.265, 0.280]
+test_sampler:
+  name: replace
+  num_episodes: 2000
+  way: 5
+  shot: 1
+  query: 15
+################################################################
+
+################# Model #####################################
+network:
+  name: resnet_12_new
+  drop_rate: 0.0
+  block_ratio: 0.0
+
+classifier:
+  name: linear  # or unicorn_linear
+  hdim: 640
+  num_classes: 5
+
+aux_classifier:
+  name: linear
+  hdim: 640
+  num_classes: 64
+
+model:
+  name: maml  # or unicorn_maml
+  inner_iters: 15
+  inner_lr: 0.05
+  first_order: true
+
+temperature: 0.5
+
+optimizer: 
+  name: 'sgd'
+  lr: 0.001
+  weight_decay: 0.0005
+  momentum: 0.9
+  nesterov: true
+
+scheduler:
+  name: step
+  step_size: 4
+################################################################
+
+epochs: 20
+val_interval: 1
+
+labels_smoothing: 0.0
+aux_weight: 0.0
+
+train_weights_path: weights/pretrain_v2_dropblock/resnet12_rate0.7_ratio0.5.pth
+test_weights_path: weights/pretrain_v2_dropblock/resnet12_rate0.7_ratio0.5.pth
+seed: 2025
+gpu: 0
+
+version: maml
+tag: 1shot

@@ -1,0 +1,97 @@
+# Config dictionary nested up to 2 levels
+################# DataLoader ####################
+dataset: mini-ImageNet
+
+train_split: train
+train_transform:
+  name: no_aug
+  image_size: 84
+  MEAN: [0.474, 0.446, 0.395]
+  STD: [0.277, 0.265, 0.280]
+train_sampler:
+  name: replace
+  num_episodes: 500
+  way: 5
+  shot: 5
+  query: 15
+
+val_split: val
+val_transform:
+  name: no_aug
+  image_size: 84
+  MEAN: [0.474, 0.446, 0.395]
+  STD: [0.277, 0.265, 0.280]
+val_sampler:
+  name: bibd
+  num_episodes: 4 
+  way: 5
+  shot: 5
+  query: 15
+
+test_split: test
+test_transform:
+  name: no_aug
+  image_size: 84
+  MEAN: [0.474, 0.446, 0.395]
+  STD: [0.277, 0.265, 0.280]
+test_sampler:
+  name: replace
+  num_episodes: 2000
+  way: 5
+  shot: 5
+  query: 15
+
+tta_dataset:
+  name: mini-ImageNet
+  views: 10
+  image_size: 84
+  resize_size: 96
+  MEAN: [0.474, 0.446, 0.395]
+  STD: [0.277, 0.265, 0.280]
+################################################################
+
+################# Model #####################################
+network:
+  name: resnet_12_new
+  drop_rate: 0.0
+  block_ratio: 0.0
+
+scale: 10.0
+
+aux_classifier:
+  name: linear
+  hdim: 640
+  num_classes: 5
+  
+optimizer: 
+  name: 'sgd'
+  lr: 0.0003
+  weight_decay: 0.0005
+  momentum: 0.9
+  nesterov: true
+
+scheduler:
+  name: warmup_cosine
+  epochs: 20
+  warmup_epochs: 5
+################################################################
+
+epochs: 20
+
+forward_mode: UFD # 支持 UFD, SFD; UFD: unified forward propagation; SFD: separated forward propagation
+label_smoothing: 0.175
+
+################# Test Time Augmentation #####################
+query_tta: logit_fuse  # feature, feature_fuse, logit, logit_fuse, none
+support_tta: feature_fuse  # feature, feature_fuse, none
+support_finetune: loo # linear, proto_linear, proto, loo, none
+inner_lr: 0.00003
+
+train_weights_path: weights/pretrain_v2_dropblock/resnet12_rate0.7_ratio0.5.pth
+test_weights_path: weights/protonet/protonet_resnet12_5shot.pth
+
+seed: 2025
+gpu: 0
+
+version: protonet_v6_tta
+tag: FT_loo_v2_5shot

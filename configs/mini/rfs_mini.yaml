@@ -1,0 +1,38 @@
+# Config dictionary nested up to 2 levels
+
+################# DataLoader ####################
+dataset: mini-ImageNet
+
+train_split: train
+train_transform: 
+  name: no_aug
+  image_size: 84
+  MEAN: [0.474, 0.446, 0.395]
+  STD: [0.277, 0.265, 0.280]
+
+test_split: test
+test_transform:
+  name: no_aug
+  image_size: 84
+  MEAN: [0.474, 0.446, 0.395]
+  STD: [0.277, 0.265, 0.280]
+test_sampler:
+  name: replace
+  num_episodes: 2000
+  way: 5
+  shot: 1
+  query: 15
+################################################################
+
+################# Model #####################################
+network:
+  name: resnet_12_new
+  drop_rate: 0.0
+  block_ratio: 0.0
+
+seed: 2025
+gpu: 0
+
+test_weights_path: need_to_specify_in_command_line
+version: need_to_specify_in_command_line
+tag: need_to_specify_in_command_line
